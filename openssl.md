@@ -3,8 +3,12 @@
 openssl s_client -connect homasote.icetec.com:443 -prexit
 ```
 
+### List ciphers for a host
+```
+ssh <user>@<server>  "openssl ciphers 'ALL:eNULL' | tr ':' '\n'"
+```
 
-### List ciphers
+### Check ciphers
 ```bash
 
 server='example.com'
@@ -12,8 +16,7 @@ port=443
 
 for v in ssl2 ssl3 tls1 tls1_1 tls1_2; do
  for c in $(openssl ciphers 'ALL:eNULL' | tr ':' ' '); do
- openssl s_client -connect $server:$port \
- -cipher $c -$v < /dev/null > /dev/null 2>&1 
+   openssl s_client -connect $server:$port -cipher $c -$v < /dev/null > /dev/null 2>&1 
 
  # check exit code $?
  if [[ "$?" > 1]] ; then
