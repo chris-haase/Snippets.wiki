@@ -10,6 +10,9 @@ ssh <user>@<server>  "openssl ciphers 'ALL:eNULL' | tr ':' '\n'"
 ```bash
 openssl ciphers -v | awk '{print $2}' | sort | uniq
 openssl ciphers -v | awk '{print $2}' | sort -u
+openssl s_client -help 2>&1  > /dev/null | egrep "\-(ssl|tls)[^a-z]"
+openssl ciphers -ssl3
+
 ```
 
 ### Check ciphers
