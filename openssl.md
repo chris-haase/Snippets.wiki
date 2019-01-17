@@ -4,10 +4,12 @@ openssl s_client -connect homasote.icetec.com:443 -prexit
 ```
 
 ### List ciphers for a host
-```
+```bash
 ssh <user>@<server>  "openssl ciphers 'ALL:eNULL' | tr ':' '\n'"
 ```
-`openssl ciphers -v | awk '{print $2}' | sort | uniq`
+```bash
+openssl ciphers -v | awk '{print $2}' | sort | uniq`
+```
 
 ### Check ciphers
 ```bash
