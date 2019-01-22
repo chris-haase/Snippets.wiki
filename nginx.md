@@ -13,6 +13,8 @@ copy the config "just in case"
 ```
 cp -av /usr/local/nginx/conf/ ~/nginx_config
 ```
+or 
+`cp -av /etc/nginx/ ~/nginx_config`
 
 install
 ```
